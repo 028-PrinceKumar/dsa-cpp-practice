@@ -1,32 +1,34 @@
+// Problem: Valid Palindrome-II
+// Platform: LeetCode
+// Link: https://leetcode.com/problems/valid-palindrome-ii/
+// Difficulty:Easy
+// Approach: Two Pointer
+// Time Complexity: O(n)
+// Space Complexity: O(1)
+
 
 class Solution {
 public:
-    bool isPalindrome(string &s, int left, int right) {
-        while (left < right) {
-            if (s[left] != s[right]) {
-                return false;
+
+    bool isPallindrom(string str,int i,int j){
+        while(i<=j){
+            if(str[i]!=str[j]){
+            return false;
             }
-            left++;
-            right--;
+            i++,j--;
         }
         return true;
     }
 
     bool validPalindrome(string s) {
-        int left = 0;
-        int right = s.length() - 1;
-
-        while (left < right) {
-            if (s[left] == s[right]) {
-                left++;
-                right--;
+        int st=0,end=s.length()-1;
+        while(st<=end){
+            if(s[st]!=s[end]){
+            return isPallindrom(s,st+1,end)||isPallindrom(s,st,end-1);
             }
-            else {
-                return isPalindrome(s, left + 1, right) ||
-                       isPalindrome(s, left, right - 1);
-            }
+            st++,end--;
         }
-
         return true;
     }
+    
 };
