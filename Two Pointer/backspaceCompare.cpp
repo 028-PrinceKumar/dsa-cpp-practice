@@ -1,3 +1,11 @@
+// Problem: Back Space String Compare
+// Platform: LeetCode
+// Link:https://leetcode.com/problems/backspace-string-compare/description/
+// Difficulty:Easy
+// Approach: Two Pointer
+// Time Complexity: O(m+n)
+// Space Complexity: O(1)
+
 class Solution {
 public:
     bool backspaceCompare(string s, string t) {
