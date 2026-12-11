@@ -5,17 +5,17 @@ public:
         int j = t.length() - 1;
 
         while (i >= 0 || j >= 0) {
-            int skip1 = 0;
-            int skip2 = 0;
+            int cnt1 = 0;
+            int cnt2 = 0;
 
-            // Find next valid character in s
+            
             while (i >= 0) {
                 if (s[i] == '#') {
-                    skip1++;
+                    cnt1++;
                     i--;
                 }
-                else if (skip1 > 0) {
-                    skip1--;
+                else if (cnt1 > 0) {
+                    cnt1--;
                     i--;
                 }
                 else {
@@ -23,14 +23,14 @@ public:
                 }
             }
 
-            // Find next valid character in t
+            
             while (j >= 0) {
                 if (t[j] == '#') {
-                    skip2++;
+                    cnt2++;
                     j--;
                 }
-                else if (skip2 > 0) {
-                    skip2--;
+                else if (cnt2 > 0) {
+                    cnt2--;
                     j--;
                 }
                 else {
@@ -38,7 +38,7 @@ public:
                 }
             }
 
-            // Compare valid characters
+            
             if (i >= 0 && j >= 0) {
                 if (s[i] != t[j])
                     return false;
